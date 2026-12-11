@@ -12,12 +12,16 @@
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
+
 #pragma once
 
 #include <vulkan/vulkan.h>
 #include <vulkan/vulkan_core.h>
 
 #include "goldfish_vk_private_defs.h"
+#include "vk_android_native_buffer_gfxstream.h"
+#include "vulkan_gfxstream.h"
+#include "vulkan_gfxstream_structure_type.h"
 
 template <class T>
 struct vk_get_vk_struct_id;
@@ -28,6 +32,11 @@ struct vk_get_vk_struct_id;
         static constexpr VkStructureType id = ID; \
     };
 
+REGISTER_VK_STRUCT_ID(VkInstanceCreateInfo, VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO);
+REGISTER_VK_STRUCT_ID(VkDebugReportCallbackCreateInfoEXT,
+                      VK_STRUCTURE_TYPE_DEBUG_REPORT_CALLBACK_CREATE_INFO_EXT);
+REGISTER_VK_STRUCT_ID(VkDebugUtilsMessengerCreateInfoEXT,
+                      VK_STRUCTURE_TYPE_DEBUG_UTILS_MESSENGER_CREATE_INFO_EXT);
 REGISTER_VK_STRUCT_ID(VkBufferCreateInfo, VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO);
 REGISTER_VK_STRUCT_ID(VkImageCreateInfo, VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO);
 REGISTER_VK_STRUCT_ID(VkImageFormatProperties2, VK_STRUCTURE_TYPE_IMAGE_FORMAT_PROPERTIES_2);
@@ -58,6 +67,10 @@ REGISTER_VK_STRUCT_ID(VkSamplerYcbcrConversionInfo,
 REGISTER_VK_STRUCT_ID(VkImportBufferGOOGLE, VK_STRUCTURE_TYPE_IMPORT_BUFFER_GOOGLE);
 REGISTER_VK_STRUCT_ID(VkCreateBlobGOOGLE, VK_STRUCTURE_TYPE_CREATE_BLOB_GOOGLE);
 
+#if defined(__ANDROID__)
+REGISTER_VK_STRUCT_ID(VkImportAndroidHardwareBufferInfoANDROID,
+                      VK_STRUCTURE_TYPE_IMPORT_ANDROID_HARDWARE_BUFFER_INFO_ANDROID);
+#endif
 #ifdef _WIN32
 REGISTER_VK_STRUCT_ID(VkImportMemoryWin32HandleInfoKHR,
                       VK_STRUCTURE_TYPE_IMPORT_MEMORY_WIN32_HANDLE_INFO_KHR);
@@ -99,6 +112,8 @@ REGISTER_VK_STRUCT_ID(VkPhysicalDeviceSwapchainMaintenance1FeaturesEXT,
                       VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SWAPCHAIN_MAINTENANCE_1_FEATURES_EXT)
 REGISTER_VK_STRUCT_ID(VkPhysicalDeviceProtectedMemoryFeatures,
                       VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PROTECTED_MEMORY_FEATURES);
+REGISTER_VK_STRUCT_ID(VkPhysicalDeviceProtectedMemoryProperties,
+                      VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PROTECTED_MEMORY_PROPERTIES);
 REGISTER_VK_STRUCT_ID(VkPhysicalDeviceExternalMemoryHostPropertiesEXT,
                       VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTERNAL_MEMORY_HOST_PROPERTIES_EXT);
 REGISTER_VK_STRUCT_ID(VkPhysicalDevicePrivateDataFeatures,
@@ -107,6 +122,12 @@ REGISTER_VK_STRUCT_ID(VkPhysicalDeviceInlineUniformBlockFeatures,
                       VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_INLINE_UNIFORM_BLOCK_FEATURES);
 REGISTER_VK_STRUCT_ID(VkPhysicalDeviceRobustness2FeaturesEXT,
                       VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_ROBUSTNESS_2_FEATURES_EXT);
+REGISTER_VK_STRUCT_ID(VkPhysicalDeviceTimelineSemaphoreFeaturesKHR,
+                      VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_TIMELINE_SEMAPHORE_FEATURES);
+REGISTER_VK_STRUCT_ID(VkSubmitInfo,
+                      VK_STRUCTURE_TYPE_SUBMIT_INFO);
+REGISTER_VK_STRUCT_ID(VkSubmitInfo2,
+                      VK_STRUCTURE_TYPE_SUBMIT_INFO_2);
 
 #if defined(VK_USE_PLATFORM_SCREEN_QNX)
 REGISTER_VK_STRUCT_ID(VkPhysicalDeviceExternalMemoryScreenBufferFeaturesQNX,
@@ -147,5 +168,54 @@ REGISTER_VK_STRUCT_ID(VkPhysicalDeviceVulkan12Features,
                       VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_2_FEATURES);
 REGISTER_VK_STRUCT_ID(VkPhysicalDeviceVulkan13Features,
                       VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_3_FEATURES);
+REGISTER_VK_STRUCT_ID(VkPipelineShaderStageCreateInfo,
+                      VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO);
+REGISTER_VK_STRUCT_ID(VkShaderModuleCreateInfo,
+                      VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO);
+REGISTER_VK_STRUCT_ID(VkPipelineShaderStageModuleIdentifierCreateInfoEXT,
+                      VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_MODULE_IDENTIFIER_CREATE_INFO_EXT);
+REGISTER_VK_STRUCT_ID(VkPipelineCreationFeedbackCreateInfoEXT,
+                      VK_STRUCTURE_TYPE_PIPELINE_CREATION_FEEDBACK_CREATE_INFO_EXT);
+REGISTER_VK_STRUCT_ID(VkComputePipelineCreateInfo,
+                      VK_STRUCTURE_TYPE_COMPUTE_PIPELINE_CREATE_INFO);
+
+REGISTER_VK_STRUCT_ID(VkDebugMetadataGOOGLE,
+                      VK_STRUCTURE_TYPE_DEBUG_METADATA_GOOGLE);
+REGISTER_VK_STRUCT_ID(VkDebugMetadataGuestProcessNameGOOGLE,
+                      VK_STRUCTURE_TYPE_DEBUG_METADATA_GUEST_PROCESS_NAME_GOOGLE);
+REGISTER_VK_STRUCT_ID(VkDebugMetadataGuestProcessIdGOOGLE,
+                      VK_STRUCTURE_TYPE_DEBUG_METADATA_GUEST_PROCESS_ID_GOOGLE);
+REGISTER_VK_STRUCT_ID(VkDebugMetadataGuestThreadNameGOOGLE,
+                      VK_STRUCTURE_TYPE_DEBUG_METADATA_GUEST_THREAD_NAME_GOOGLE);
+REGISTER_VK_STRUCT_ID(VkDebugMetadataGuestThreadIdGOOGLE,
+                      VK_STRUCTURE_TYPE_DEBUG_METADATA_GUEST_THREAD_ID_GOOGLE);
+
+REGISTER_VK_STRUCT_ID(VkPhysicalDeviceFrameBoundaryFeaturesEXT,
+                      VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FRAME_BOUNDARY_FEATURES_EXT);
+REGISTER_VK_STRUCT_ID(VkFrameBoundaryEXT, VK_STRUCTURE_TYPE_FRAME_BOUNDARY_EXT);
+
+REGISTER_VK_STRUCT_ID(VkPhysicalDevicePipelineProtectedAccessFeatures,
+                      VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PIPELINE_PROTECTED_ACCESS_FEATURES);
+REGISTER_VK_STRUCT_ID(VkPhysicalDeviceTextureCompressionASTCHDRFeatures,
+                      VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_TEXTURE_COMPRESSION_ASTC_HDR_FEATURES);
+
+#ifdef VK_KHR_fragment_shading_rate
+REGISTER_VK_STRUCT_ID(VkPhysicalDeviceFragmentShadingRateFeaturesKHR,
+                      VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_FEATURES_KHR);
+REGISTER_VK_STRUCT_ID(VkPipelineFragmentShadingRateStateCreateInfoKHR,
+                      VK_STRUCTURE_TYPE_PIPELINE_FRAGMENT_SHADING_RATE_STATE_CREATE_INFO_KHR);
+REGISTER_VK_STRUCT_ID(VkPhysicalDeviceFragmentShadingRateKHR,
+                      VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_KHR);
+
+REGISTER_VK_STRUCT_ID(VkGraphicsPipelineCreateInfo,
+                      VK_STRUCTURE_TYPE_GRAPHICS_PIPELINE_CREATE_INFO);
+
+#if defined(VK_VERSION_1_3) || defined(VK_KHR_dynamic_rendering)
+REGISTER_VK_STRUCT_ID(VkRenderingInfo,
+                      VK_STRUCTURE_TYPE_RENDERING_INFO);
+REGISTER_VK_STRUCT_ID(VkRenderingFragmentShadingRateAttachmentInfoKHR,
+                      VK_STRUCTURE_TYPE_RENDERING_FRAGMENT_SHADING_RATE_ATTACHMENT_INFO_KHR);
+#endif
+#endif
 
 #undef REGISTER_VK_STRUCT_ID

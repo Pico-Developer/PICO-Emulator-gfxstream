@@ -15,7 +15,8 @@ glBufferData
 #void glBufferSubData(GLenum target, GLintptr offset, GLsizeiptr size, GLvoid *data)
 glBufferSubData
     len data size
-    var_flag data nullAllowed isLarge
+    var_flag data nullAllowed
+    flag flushOnEncode
 
 #void glCompressedTexImage2D(GLenum target, GLint level, GLenum internalformat, GLsizei width, GLsizei height, GLint border, GLsizei imageSize, GLvoid *data)
 glCompressedTexImage2D
@@ -58,6 +59,7 @@ glDeleteRenderbuffers
 #void glDeleteTextures(GLsizei n, GLuint *textures)
 glDeleteTextures
     flag custom_decoder
+    flag flushOnEncode
     len textures (n * sizeof(GLuint))
     param_check n if(n<0){ ctx->setError(GL_INVALID_VALUE); return; }
 
@@ -1469,11 +1471,12 @@ glDrawElementsOffsetNullAEMU
 glUnmapBufferAsyncAEMU
     dir guest_buffer in
     len guest_buffer length
-    var_flag guest_buffer nullAllowed isLarge
+    var_flag guest_buffer nullAllowed
     dir out_res in
     len out_res (sizeof(GLboolean))
     flag custom_decoder
     flag not_api
+    flag flushOnEncode
     custom_host_api glUnmapBufferAEMU
 
 glFlushMappedBufferRangeAEMU2
@@ -1524,3 +1527,22 @@ glCopyImageSubDataOES
     flag custom_decoder
 glCopyImageSubDataEXT
     flag custom_decoder
+
+glTexStorage3DMultisample
+    flag unsupported
+
+glFramebufferTexture2DMultisampleEXT
+    flag unsupported
+glRenderbufferStorageMultisampleEXT
+    flag unsupported
+
+#void glDrawElementsBaseVertex(GLenum mode, GLsizei count, GLenum type, const GLvoid* indices, GLint basevertex)
+glDrawElementsBaseVertex
+    flag unsupported
+glDrawElementsBaseVertexDataAEMU
+    len data datalen
+    flag custom_decoder
+    flag not_api
+glDrawElementsBaseVertexOffsetAEMU
+    flag custom_decoder
+    flag not_api

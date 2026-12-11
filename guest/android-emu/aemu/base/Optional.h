@@ -16,9 +16,8 @@
 
 #include "aemu/base/TypeTraits.h"
 
-#include <log/log.h>
-
 #include <cassert>
+#include <cstddef>
 #include <initializer_list>
 #include <new>
 #include <type_traits>
@@ -125,8 +124,8 @@ private:
 template <size_t Size, size_t Align>
 class OptionalStorageBase {
 protected:
-    using StoreT = typename std::aligned_storage<Size, Align>::type;
-    StoreT mStorage = {};
+    // Apply alignment directly to the array
+    alignas(Align) std::byte mStorage[Size] = {};
 };
 
 }  // namespace details
@@ -355,14 +354,12 @@ public:
 
     T& value() {
         if (!constructed()) {
-            ALOGE("Optional not constructed");
             abort();
         }
         return get();
     }
     constexpr const T& value() const {
         if (!constructed()) {
-            ALOGE("Optional not constructed");
             abort();
         }
         return get();
@@ -385,14 +382,12 @@ public:
     // Pointer-like operators
     T& operator*() {
         if (!constructed()) {
-            ALOGE("Optional not constructed");
             abort();
         }
         return get();
     }
     constexpr const T& operator*() const {
         if (!constructed()) {
-            ALOGE("Optional not constructed");
             abort();
         }
         return get();
@@ -400,14 +395,12 @@ public:
 
     T* operator->() {
         if (!constructed()) {
-            ALOGE("Optional not constructed");
             abort();
         }
         return &get();
     }
     constexpr const T* operator->() const {
         if (!constructed()) {
-            ALOGE("Optional not constructed");
             abort();
         }
         return &get();

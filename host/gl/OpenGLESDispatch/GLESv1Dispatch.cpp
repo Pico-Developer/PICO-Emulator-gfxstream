@@ -23,18 +23,8 @@
 #include <string.h>
 
 namespace gfxstream {
+namespace host {
 namespace gl {
-
-#define DEBUG 0
-
-#if DEBUG
-#define DPRINT(...) do { \
-    if (!VERBOSE_CHECK(gles1emu)) VERBOSE_ENABLE(gles1emu); \
-    VERBOSE_PRINT(gles1emu, __VA_ARGS__); \
-} while (0)
-#else
-#define DPRINT(...)
-#endif
 
 // An unimplemented function which prints out an error message.
 // To make it consistent with the guest, all GLES1 functions not supported by
@@ -112,7 +102,10 @@ static return_type gles1_dummy_##func_name signature { \
 bool gles1_dispatch_init(GLESv1Dispatch* dispatch_table) {
     if (dispatch_table->initialized) return true;
 
+#if !defined(__MINGW64__)
+//link error
     LIST_GLES1_FUNCTIONS(ASSIGN_GLES1_STATIC, ASSIGN_GLES1_STATIC);
+#endif // !defined(__MINGW64__)
 
     dispatch_table->initialized = true;
     return true;
@@ -132,4 +125,5 @@ void *gles1_dispatch_get_proc_func(const char *name, void *userData)
 }
 
 }  // namespace gl
+}  // namespace host
 }  // namespace gfxstream

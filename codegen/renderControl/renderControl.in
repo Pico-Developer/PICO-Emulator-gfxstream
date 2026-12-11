@@ -10,7 +10,7 @@ GL_ENTRY(uint32_t, rcCreateContext, uint32_t config, uint32_t share, uint32_t gl
 GL_ENTRY(void, rcDestroyContext, uint32_t context)
 GL_ENTRY(uint32_t, rcCreateWindowSurface, uint32_t config, uint32_t width, uint32_t height)
 GL_ENTRY(void, rcDestroyWindowSurface, uint32_t windowSurface)
-GL_ENTRY(uint32_t, rcCreateColorBuffer, uint32_t width, uint32_t height, uint32_t layer, GLenum internalFormat)
+GL_ENTRY(uint32_t, rcCreateColorBuffer, uint32_t width, uint32_t height, uint32_t layer, uint32_t mipLevels, GLenum internalFormat)
 GL_ENTRY(void, rcOpenColorBuffer, uint32_t colorbuffer)
 GL_ENTRY(void, rcCloseColorBuffer, uint32_t colorbuffer)
 GL_ENTRY(void, rcSetWindowColorBuffer, uint32_t windowSurface, uint32_t colorBuffer)
@@ -33,7 +33,7 @@ GL_ENTRY(void, rcFlushWindowColorBufferAsync, uint32_t windowSurface)
 GL_ENTRY(int, rcDestroySyncKHR, uint64_t sync)
 GL_ENTRY(void, rcSetPuid, uint64_t puid)
 GL_ENTRY(int, rcUpdateColorBufferDMA, uint32_t colorbuffer, GLint x, GLint y, GLint width, GLint height, GLenum format, GLenum type, void* pixels, uint32_t pixels_size)
-GL_ENTRY(uint32_t, rcCreateColorBufferDMA, uint32_t width, uint32_t height, uint32_t layer, GLenum internalFormat, int frameworkFormat)
+GL_ENTRY(uint32_t, rcCreateColorBufferDMA, uint32_t width, uint32_t height, uint32_t layer, uint32_t mipLevels, GLenum internalFormat, int frameworkFormat)
 GL_ENTRY(void, rcWaitSyncKHR, uint64_t sync, EGLint flags);
 GL_ENTRY(GLint, rcCompose, uint32_t bufferSize, void *buffer);
 GL_ENTRY(int, rcCreateDisplay, uint32_t* displayId);
@@ -46,7 +46,7 @@ GL_ENTRY(int, rcSetDisplayPose, uint32_t displayId, GLint x, GLint y, uint32_t w
 GL_ENTRY(GLint, rcSetColorBufferVulkanMode, uint32_t colorBuffer, uint32_t mode);
 GL_ENTRY(void, rcReadColorBufferYUV, uint32_t colorbuffer, GLint x, GLint y, GLint width, GLint height, void *pixels, uint32_t pixels_size)
 GL_ENTRY(int, rcIsSyncSignaled, uint64_t sync)
-GL_ENTRY(void, rcCreateColorBufferWithHandle, uint32_t width, uint32_t height, uint32_t layer, GLenum internalFormat, uint32_t handle)
+GL_ENTRY(void, rcCreateColorBufferWithHandle, uint32_t width, uint32_t height, uint32_t layer, uint32_t mipLevels, GLenum internalFormat, uint32_t handle)
 GL_ENTRY(uint32_t, rcCreateBuffer, uint32_t size)
 GL_ENTRY(void, rcCloseBuffer, uint32_t buffer)
 GL_ENTRY(GLint, rcSetColorBufferVulkanMode2, uint32_t colorBuffer, uint32_t mode, uint32_t memoryProperty)
@@ -68,3 +68,5 @@ GL_ENTRY(int, rcGetFBDisplayConfigsParam, int configId, EGLint param);
 GL_ENTRY(int, rcGetFBDisplayActiveConfig);
 GL_ENTRY(void, rcSetProcessMetadata, char* key, RenderControlByte* valuePtr, uint32_t valueSize);
 GL_ENTRY(int, rcGetHostExtensionsString, uint32_t bufferSize, void *buffer);
+GL_ENTRY(int, rcGetDisplayColorTransform, uint32_t displayId, mat4x4_ptr outColorTransformMatrix);
+GL_ENTRY(int, rcSetDisplayColorTransform, uint32_t displayId, const mat4x4_ptr colorTransformMatrix);

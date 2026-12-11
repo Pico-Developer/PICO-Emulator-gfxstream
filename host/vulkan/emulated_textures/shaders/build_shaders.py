@@ -19,18 +19,18 @@ import os
 
 # The list of shaders to compile, without the .comp extension
 shaders = [
-    "Astc",
-    "AstcToRgb",
-    "AstcHdr",
-    "AstcToBc3",
-    "EacR11Snorm",
-    "EacR11Unorm",
-    "EacRG11Snorm",
-    "EacRG11Unorm",
-    "Etc2RGB8",
-    "Etc2RGB8ToBc3",
-    "Etc2RGBA8",
-    "Etc2RGBA8ToBc3",
+    ("astc", "Astc"),
+    ("astc_to_rgb", "AstcToRgb"),
+    ("AstcHdr", "AstcHdr"),
+    ("astc_to_bc3", "AstcToBc3"),
+    ("eac_r11_snorm", "EacR11Snorm"),
+    ("eac_r11_unorm", "EacR11Unorm"),
+    ("eac_rg11_snorm", "EacRG11Snorm"),
+    ("eac_rg11_unorm", "EacRG11Unorm"),
+    ("etc2_rgb8", "Etc2RGB8"),
+    ("Etc2RGB8ToBc3", "Etc2RGB8ToBc3"),
+    ("etc2_rgba8", "Etc2RGBA8"),
+    ("Etc2RGBA8ToBc3", "Etc2RGBA8ToBc3"),
 ]
 
 # Template for the compilation command
@@ -40,11 +40,12 @@ output_dir = "compiled"
 
 
 # Compiles a single shader
-# shader: shader name, without the .comp extension
+# shader_input: input shader file stem, without the .comp extension
+# shader_output: output file stem used for generated .inl names
 # dim: image dimension. Must be 1, 2 or 3 - for 1D, 2D and 3D respectively
-def compile(shader: str, dim: int):
-    input = "{}.comp".format(shader)
-    output = os.path.join(output_dir, "{}_{}D.inl".format(shader, dim))
+def compile(shader_input: str, shader_output: str, dim: int):
+    input = "{}.comp".format(shader_input)
+    output = os.path.join(output_dir, "{}_{}D.inl".format(shader_output, dim))
     cmd = command.format(dim=dim, input=input, output=output)
     print("Executing: {}".format(cmd))
     ret = os.system(cmd)
@@ -66,9 +67,9 @@ def main():
 
     os.makedirs(output_dir, exist_ok=True)
 
-    for shader in shaders:
+    for shader_input, shader_output in shaders:
         for dim in range(1, 4):
-            compile(shader, dim)
+            compile(shader_input, shader_output, dim)
 
 
 if __name__ == "__main__":
